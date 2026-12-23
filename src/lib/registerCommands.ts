@@ -21,4 +21,6 @@ export async function registerCommands() {
   }
 }
 
-registerCommands();
+if (require.main === module) {
+  registerCommands();
+}

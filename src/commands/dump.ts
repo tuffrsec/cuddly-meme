@@ -5,6 +5,7 @@ import {
   ButtonStyle,
   ChatInputCommandInteraction,
   ContainerBuilder,
+  FileBuilder,
   MessageFlags,
   SeparatorBuilder,
   SeparatorSpacingSize,
@@ -166,7 +167,12 @@ export async function execute(interaction: ChatInputCommandInteraction) {
   );
 
   await interaction.editReply({
-    components: [container, row],
+    // Components V2 only shows attachments that a component points to.
+    components: [
+      container,
+      ...files.map((f) => new FileBuilder().setURL(`attachment://${f.name}`)),
+      row,
+    ],
     files: files.length > 0 ? files : undefined,
     flags: MessageFlags.IsComponentsV2,
   });
